@@ -1,0 +1,52 @@
+[package]
+name = "titan-ctk-benchmark-lab"
+version = "1.1.0"
+edition = "2021"
+authors = ["ARANEA SOFT & AI SYSTEMS"]
+description = "TITAN CTK BENCHMARK LAB — Advanced Cryptographic Benchmarking & Validation Platform"
+license = "Proprietary"
+
+[[bin]]
+name = "TitanCTKLab"
+path = "src/main.rs"
+
+[features]
+default = ["pqc"]
+pqc = ["dep:oqs"]
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+egui_plot = "0.29"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rfd = "0.15"
+rand = "0.8"
+rayon = "1.10"
+num_cpus = "1.16"
+sha2 = "0.10"
+hmac = "0.12"
+blake3 = "1.5"
+aes = "0.8"
+ctr = "0.9"
+aes-gcm = "0.10"
+rsa = { version = "0.9", features = ["sha2"] }
+x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
+ed25519-dalek = { version = "2", features = ["rand_core", "zeroize"] }
+argon2 = "0.5"
+zeroize = { version = "1.8", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+csv = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+sysinfo = "0.33"
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+oqs = { version = "0.11", optional = true, default-features = false, features = ["std", "vendored", "ml_kem", "hqc", "ntruprime", "frodokem", "ml_dsa", "falcon", "sphincs"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

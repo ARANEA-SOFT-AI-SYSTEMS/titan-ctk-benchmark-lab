@@ -1,0 +1,10 @@
+/target/
+/dist/
+/generated/
+/database/
+/reports/
+/logs/
+*.DS_Store
+*.log
+*.sig.txt
+Icon?
